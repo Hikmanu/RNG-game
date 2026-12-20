@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bnard3nd4rskp"]
+
+[ext_resource type="Script" uid="uid://g51jkh0wiahu" path="res://scripts/card.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://6552ryxbvpja" path="res://Assets/Base_Card.png" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://c2gvv2bjoacoq" path="res://Assets/Templete_Image_Card.png" id="3_lquwl"]
+[ext_resource type="Script" uid="uid://behy5amk7cab1" path="res://scripts/coin_flip.gd" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://uf6fv7c78p1l" path="res://Assets/coinhead.png" id="5_7mycd"]
+[ext_resource type="Texture2D" uid="uid://rqd4ymlecqok" path="res://Assets/cointail.png" id="6_272bh"]
+
+[node name="Main" type="Node2D" unique_id=857639191]
+position = Vector2(331, 135)
+
+[node name="Combat" type="Node" parent="." unique_id=967458857]
+
+[node name="Deck" type="Node" parent="Combat" unique_id=1790322145]
+
+[node name="Card" type="Node" parent="Combat/Deck" unique_id=1809609664]
+script = ExtResource("1_h2yge")
+
+[node name="BaseCard" type="Sprite2D" parent="Combat/Deck/Card" unique_id=1912912279]
+visible = false
+texture = ExtResource("2_1bvp3")
+
+[node name="CardImage" type="Sprite2D" parent="Combat/Deck/Card" unique_id=229027493]
+visible = false
+texture = ExtResource("3_lquwl")
+
+[node name="CoinFlip" type="Node" parent="Combat" unique_id=1787736145]
+script = ExtResource("4_1bvp3")
+
+[node name="Head" type="Sprite2D" parent="Combat/CoinFlip" unique_id=630128999]
+position = Vector2(331, 135)
+texture = ExtResource("5_7mycd")
+
+[node name="Tail" type="Sprite2D" parent="Combat/CoinFlip" unique_id=1926055695]
+position = Vector2(331, 135)
+texture = ExtResource("6_272bh")
+
+[node name="Button" type="Button" parent="Combat/CoinFlip" unique_id=1388455175]
+modulate = Color(1, 1, 0.96862745, 1)
+offset_left = 276.0
+offset_top = 173.0
+offset_right = 389.0
+offset_bottom = 204.0
+text = "flip the coin!!!"
+metadata/_edit_use_anchors_ = true
+
+[node name="Dungeon" type="Node" parent="." unique_id=241881603]
+
+[connection signal="pressed" from="Combat/CoinFlip/Button" to="Combat/CoinFlip" method="_on_button_pressed"]
