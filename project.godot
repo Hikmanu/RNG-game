@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="RNG game"
+config/name="RNG Game"
 run/main_scene="uid://bnard3nd4rskp"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
